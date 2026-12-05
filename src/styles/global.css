@@ -1,0 +1,127 @@
+:root {
+  --ivory: #fbf6ec;
+  --cream: #f6eedd;
+  --champ: #e9dcc0;
+  --gold: #c9a24d;
+  --gold-l: #e6cf8a;
+  --gold-d: #a8822f;
+  --ink: #6b5630;
+  --display: 'Cinzel', Georgia, serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --script: 'Great Vibes', cursive;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html.is-locked, html.is-locked body { overflow: hidden; height: 100%; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.app { position: relative; overflow-x: clip; min-height: 100svh; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+img, svg, iframe { max-width: 100%; }
+
+.marble {
+  background:
+    radial-gradient(120% 60% at 20% 8%, rgba(255, 255, 255, 0.75), transparent 60%),
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(201, 162, 77, 0.06) 47px 48px, transparent 49px 120px),
+    linear-gradient(180deg, #fbf6ec, #f3e9d4);
+}
+
+.gold-text {
+  background: linear-gradient(100deg, #9c7326 0%, #d9b95e 28%, #f6e3a1 48%, #c9a24d 66%, #8f6a1f 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: shine 7s linear infinite;
+}
+@keyframes shine { to { background-position: 220% center; } }
+
+/* ── floating particles (CSS only) ── */
+.particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 7; }
+.particles--fixed { position: fixed; z-index: 20; }
+.pt {
+  position: absolute; left: var(--l); top: -6%;
+  width: var(--s); height: var(--s);
+  will-change: transform, opacity;
+  animation: fall var(--d) linear var(--delay) infinite;
+}
+.pt-gold { border-radius: 50%; background: radial-gradient(circle, #fff6d2 0, #e6c76a 45%, transparent 72%); }
+.pt-flutter { animation: flutter 3.2s ease-in-out infinite; }
+@keyframes fall {
+  0% { transform: translate3d(0, -4vh, 0) rotate(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate3d(var(--dx), 108vh, 0) rotate(var(--rot, 0deg)); opacity: 0; }
+}
+@keyframes flutter {
+  0%, 100% { transform: rotate(-14deg) scaleX(1); }
+  50% { transform: rotate(16deg) scaleX(0.55); }
+}
+
+/* ── florals ── */
+.vine-layer { position: absolute; inset: 0; pointer-events: none; }
+.vine-layer.mirror { transform: scaleX(-1); }
+.vine-stems { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.vine-stems path { fill: none; stroke: #a9b592; stroke-width: 1.4; stroke-linecap: round; opacity: 0.85; }
+.spot { position: absolute; display: block; }
+.spot svg { display: block; overflow: visible; }
+.bloom { animation: bloom 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, breathe 8s ease-in-out infinite; }
+.leaf-in { transform-origin: 0 50%; animation: bloom 1.2s ease-out backwards, leafsway 6s ease-in-out infinite; }
+@keyframes bloom { from { opacity: 0; scale: 0.25; } to { opacity: 1; scale: 1; } }
+@keyframes breathe { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+@keyframes leafsway { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+.sway { transform-origin: 0 0; animation: swayL 9s ease-in-out infinite; }
+.sway-b { animation-duration: 11s; animation-delay: -3s; }
+.sway-c { animation-duration: 13s; animation-delay: -6s; }
+@keyframes swayL { 0%, 100% { rotate: -1.1deg; } 50% { rotate: 1.4deg; } }
+
+/* ── buttons ── */
+.btn-gold, .btn-ghost, .btn-wa {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 12px 26px; border-radius: 999px;
+  font-family: var(--display); font-size: 12.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s;
+}
+.btn-gold {
+  color: #fff9e8; border: 1px solid #b08a30;
+  background: linear-gradient(135deg, #d8b45a, #b98f33 55%, #d8b45a);
+  box-shadow: 0 8px 20px rgba(160, 120, 35, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.btn-ghost { color: var(--gold-d); border: 1.5px solid var(--gold); background: rgba(255, 252, 245, 0.7); }
+.btn-wa { color: #fff9e8; border: 1px solid #a78a45; background: linear-gradient(135deg, #8aa17a, #6f8a62); }
+.btn-gold:active, .btn-ghost:active, .btn-wa:active { transform: scale(0.97); }
+@media (hover: hover) { .btn-gold:hover, .btn-ghost:hover, .btn-wa:hover { transform: translateY(-2px); } }
+
+/* ── music button ── */
+.music-btn {
+  position: fixed; top: max(14px, env(safe-area-inset-top)); right: 14px; z-index: 80;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--gold-d);
+  background: rgba(255, 251, 241, 0.92); border: 1.5px solid var(--gold);
+  box-shadow: 0 6px 18px rgba(150, 115, 40, 0.25);
+}
+.music-ring { position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; }
+.music-btn.is-playing .music-ring { animation: ringpulse 2.4s ease-out infinite; }
+@keyframes ringpulse { 0% { opacity: 0.7; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.5); } }
+.music-bars { position: absolute; bottom: 6px; display: flex; gap: 2px; align-items: flex-end; height: 7px; }
+.music-bars i { width: 2px; background: var(--gold); border-radius: 1px; animation: bars 0.9s ease-in-out infinite; }
+.music-bars i:nth-child(2) { animation-delay: -0.3s; }
+.music-bars i:nth-child(3) { animation-delay: -0.6s; }
+@keyframes bars { 0%, 100% { height: 2px; } 50% { height: 7px; } }
+
+.fireworks-canvas { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .particles { display: none; }
+}
